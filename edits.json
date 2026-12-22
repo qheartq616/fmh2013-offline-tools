@@ -1,0 +1,258 @@
+{
+  "AndroidManifest.xml": [
+    "421367241855db94590282ec53015c38d71ae9c1437b308da0b243f5962f1402",
+    [
+      [
+        1,
+        3,
+        [
+          "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\" android:installLocation=\"internalOnly\" package=\"com.sigames.fmh2013.offline\">"
+        ]
+      ],
+      [
+        4,
+        5,
+        []
+      ],
+      [
+        10,
+        12,
+        [
+          "    <application android:allowBackup=\"false\" android:extractNativeLibs=\"true\" android:maxAspectRatio=\"1.86\" android:hardwareAccelerated=\"true\" android:icon=\"@drawable/icon\" android:label=\"@string/app_name\" android:name=\"com.sigames.fmh2013.siApplication\">",
+          "        <uses-library android:name=\"org.apache.http.legacy\" android:required=\"false\"/>",
+          "        <activity android:configChanges=\"keyboardHidden|orientation|screenSize\" android:exported=\"false\" android:launchMode=\"singleInstance\" android:name=\"com.sigames.fmh2013.fmh2013\" android:screenOrientation=\"landscape\" android:theme=\"@android:style/Theme.NoTitleBar.Fullscreen\"/>",
+          "        <activity android:exported=\"true\" android:configChanges=\"orientation|screenSize\" android:name=\"com.sigames.fmh2013.Offline\" android:screenOrientation=\"landscape\" android:theme=\"@android:style/Theme.NoTitleBar.Fullscreen\">"
+        ]
+      ],
+      [
+        17,
+        19,
+        [
+          "        <activity android:keepScreenOn=\"true\" android:label=\"@string/app_name\" android:launchMode=\"singleInstance\" android:name=\"com.sigames.fmh2013.splashSi\" android:screenOrientation=\"landscape\" android:theme=\"@android:style/Theme.NoTitleBar.Fullscreen\"/>",
+          "        <activity android:keepScreenOn=\"true\" android:label=\"@string/app_name\" android:launchMode=\"singleInstance\" android:name=\"com.sigames.fmh2013.splashLegal\" android:screenOrientation=\"landscape\" android:theme=\"@android:style/Theme.NoTitleBar.Fullscreen\"/>"
+        ]
+      ],
+      [
+        20,
+        21,
+        [
+          "        <activity android:keepScreenOn=\"true\" android:label=\"@string/app_name\" android:launchMode=\"singleInstance\" android:exported=\"false\" android:name=\"com.sigames.fmh2013.main\" android:screenOrientation=\"landscape\" android:theme=\"@android:style/Theme.NoTitleBar.Fullscreen\">"
+        ]
+      ],
+      [
+        28,
+        29,
+        [
+          "        <receiver android:exported=\"false\" android:name=\"com.amazon.inapp.purchasing.ResponseReceiver\">"
+        ]
+      ],
+      [
+        34,
+        35,
+        [
+          "        <receiver android:exported=\"false\" android:name=\"com.sigames.fmh2013.billing.BillingReceiver\">"
+        ]
+      ]
+    ]
+  ],
+  "apktool.yml": [
+    "a05f96bb2cd7e7525c4ad9acebe4d8c420d2bb13519e780026c4264052ccaf00",
+    [
+      [
+        6,
+        8,
+        [
+          "  minSdkVersion: 24",
+          "  targetSdkVersion: 30"
+        ]
+      ],
+      [
+        9,
+        11,
+        [
+          "  versionCode: 30",
+          "  versionName: 4.3.1"
+        ]
+      ],
+      [
+        18,
+        18,
+        [
+          "- assets/retina_pics.zip"
+        ]
+      ]
+    ]
+  ],
+  "res/values/strings.xml": [
+    "b70fa4d44c8d4b80086ab7481b9e04c20a59ad57b239b2bc325e5e95a4de2c46",
+    [
+      [
+        3,
+        4,
+        [
+          "    <string name=\"app_name\">FMH 2013 离线版</string>"
+        ]
+      ]
+    ]
+  ],
+  "smali/com/sigames/fmh2013/PISDVIEW.smali": [
+    "7a37d2cd2932777232786d8a79c21dec1dba2e21c78c119cc415bf1e0d80f681",
+    [
+      [
+        11,
+        11,
+        [
+          ".field private screen:Lcom/sigames/fmh2013/GameScreen;"
+        ]
+      ],
+      [
+        109,
+        109,
+        [
+          "    new-instance v0, Lcom/sigames/fmh2013/GameScreen;",
+          "    invoke-direct {v0, p0, p2}, Lcom/sigames/fmh2013/GameScreen;-><init>(Landroid/view/View;Lcom/sigames/fmh2013/GameScreen$Input;)V",
+          "    iput-object v0, p0, Lcom/sigames/fmh2013/PISDVIEW;->screen:Lcom/sigames/fmh2013/GameScreen;",
+          ""
+        ]
+      ],
+      [
+        125,
+        151,
+        [
+          "    nop"
+        ]
+      ],
+      [
+        163,
+        164,
+        []
+      ],
+      [
+        165,
+        193,
+        [
+          "    iget-object v0, p0, Lcom/sigames/fmh2013/PISDVIEW;->screen:Lcom/sigames/fmh2013/GameScreen;",
+          "    iget-object v1, p0, Lcom/sigames/fmh2013/PISDVIEW;->ui_bitmap:Landroid/graphics/Bitmap;",
+          "    invoke-virtual {v0, p1, v1}, Lcom/sigames/fmh2013/GameScreen;->draw(Landroid/graphics/Canvas;Landroid/graphics/Bitmap;)V"
+        ]
+      ],
+      [
+        208,
+        209,
+        []
+      ],
+      [
+        245,
+        246,
+        []
+      ],
+      [
+        257,
+        460,
+        [
+          "    nop"
+        ]
+      ],
+      [
+        477,
+        478,
+        []
+      ],
+      [
+        929,
+        930,
+        [
+          "    invoke-static {}, Lcom/sigames/fmh2013/PISDLIB;->PISDGetUIWidth()I",
+          "    move-result v0",
+          "    invoke-static {}, Lcom/sigames/fmh2013/PISDLIB;->PISDGetUIHeight()I",
+          "    move-result v1",
+          "    invoke-static {v0, v1}, Lcom/sigames/fmh2013/PISDLIB;->PISDResetOffsets(II)V"
+        ]
+      ]
+    ]
+  ],
+  "smali/com/sigames/fmh2013/main.smali": [
+    "70dca25848486208d1f99a0c18abfae2825269dc5294948066634ca35771d90a",
+    [
+      [
+        6,
+        6,
+        [
+          ".implements Lcom/sigames/fmh2013/GameScreen$Input;"
+        ]
+      ],
+      [
+        5211,
+        5219,
+        [
+          ".method public mappedTouch(III)V",
+          "    .locals 1",
+          "    if-eqz p1, :down",
+          "    const/4 v0, 0x2",
+          "    if-eq p1, v0, :move",
+          "    const/4 v0, 0x1",
+          "    if-eq p1, v0, :up",
+          "    const/4 v0, 0x3",
+          "    if-ne p1, v0, :done",
+          "    invoke-static {p2, p3}, Lcom/sigames/fmh2013/PISDLIB;->PISDTouchUp(II)V",
+          "    goto :refresh",
+          "    :down",
+          "    invoke-static {p2, p3}, Lcom/sigames/fmh2013/PISDLIB;->PISDTouchDown(II)V",
+          "    goto :refresh",
+          "    :move",
+          "    invoke-static {p2, p3}, Lcom/sigames/fmh2013/PISDLIB;->PISDTouchMove(II)V",
+          "    goto :refresh",
+          "    :up",
+          "    invoke-static {p2, p3}, Lcom/sigames/fmh2013/PISDLIB;->PISDTouchUp(II)V",
+          "    invoke-static {}, Lcom/sigames/fmh2013/PISDLIB;->PISDIsSoundEnabled()I"
+        ]
+      ],
+      [
+        5220,
+        5247,
+        [
+          "    if-eqz v0, :refresh",
+          "    invoke-virtual {p0}, Lcom/sigames/fmh2013/main;->playClick()V",
+          "    :refresh"
+        ]
+      ],
+      [
+        5248,
+        5322,
+        [
+          "    if-eqz v0, :done",
+          "    invoke-virtual {v0}, Landroid/view/View;->invalidate()V",
+          "    :done",
+          "    return-void"
+        ]
+      ]
+    ]
+  ],
+  "smali/com/sigames/fmh2013/installState.smali": [
+    "42fa81154f9e21e9e92b29ce04a8bce61feaed9e2a45068fab8b2269c3ee5c6a",
+    [
+      [
+        2482,
+        2485,
+        [
+          "    const/4 v2, 0x0"
+        ]
+      ]
+    ]
+  ],
+  "smali/com/sigames/fmh2013/billing/BillingService.smali": [
+    "428b2397f1b13a583711d2419ef7028ae92ee9fb994d5ea7593e07b3138af6f2",
+    [
+      [
+        79,
+        79,
+        [
+          "",
+          "    const-string v3, \"com.android.vending\"",
+          "",
+          "    invoke-virtual {v2, v3}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;"
+        ]
+      ]
+    ]
+  ]
+}

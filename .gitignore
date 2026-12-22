@@ -1,0 +1,14 @@
+*
+!/.gitignore
+!/README.md
+!/build.py
+!/native.py
+!/edits.json
+!/requirements.txt
+!/src/
+!/src/GameScreen.java
+!/src/LocalData.java
+!/src/Offline.java
+!/src/Viewport.java
+!/tests/
+!/tests/CheckViewport.java
