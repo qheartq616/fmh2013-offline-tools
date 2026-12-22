@@ -2,6 +2,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -31,6 +32,16 @@ def apply_edits(game):
         target.write_text('\n'.join(lines) + '\n', encoding='utf8', newline='\n')
 
 
+def remove_legacy_social_credentials(game):
+    helper = game / 'smali/com/sigames/fmh2013/twitterhelper/TwitterHelper.smali'
+    source = helper.read_text(encoding='utf8')
+    pattern = r'(?m)^(    const-string v[01], )"[a-zA-Z0-9_+/=-]{20,}"$'
+    cleaned, count = re.subn(pattern, r'\1""', source)
+    if count != 4:
+        raise ValueError('Unexpected legacy social SDK layout')
+    helper.write_text(cleaned, encoding='utf8', newline='\n')
+
+
 def run(*args):
     subprocess.run(args, check=True)
 
@@ -43,6 +54,7 @@ def build(args, temp):
     shutil.copyfile(args.apk, original)
     run('java', '-jar', args.apktool, 'd', '-o', game, original)
     apply_edits(game)
+    remove_legacy_social_credentials(game)
     for abi in ('armeabi', 'armeabi-v7a'):
         library = game / 'lib' / abi / 'libpisdlib.so'
         library.write_bytes(position_independent(library.read_bytes()))
